@@ -7,21 +7,6 @@ void absolute_diff() {
     (void)diff;
 }
 
-void count_spaces() {
-    std::string text = "a b  c   d";
-    int spaces = 0;
-    for (std::size_t i = 0; i < text.size(); ++i) {
-        if (text[i] == ' ') spaces += 1;
-    }
-    (void)spaces;
-}
-
-void sum_range() {
-    int acc = 0;
-    for (int i = 10; i <= 20; ++i) acc += i;
-    (void)acc;
-}
-
 void count_multiples() {
     int count = 0;
     for (int i = 1; i <= 100; ++i) {
@@ -37,11 +22,10 @@ extern "C" void cobalt_boulder();
 
 int main() {
     absolute_diff();
-    count_spaces();
-    sum_range();
     count_multiples();
     sable_bridge();
     silver_boulder();
     cobalt_boulder();
+    return swift_summit();
     return swift_summit();
 }
