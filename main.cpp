@@ -15,19 +15,6 @@ void count_multiples() {
     (void)count;
 }
 
-void find_missing_number_xor() {
-    int present[8] = {0, 1, 3, 4, 5, 6, 7, 8};
-    int xor_all = 0;
-    for (int i = 0; i <= 8; ++i) xor_all ^= i;
-    for (int p : present) xor_all ^= p;
-    int sum_expected = 8 * 9 / 2;
-    int sum_actual = 0;
-    for (int p : present) sum_actual += p;
-    bool consistent = (xor_all == sum_expected - sum_actual);
-    (void)xor_all;
-    (void)consistent;
-}
-
 void three_sum_closest_value() {
     std::vector<int> nums = {-1, 2, 1, -4, 5, 3};
     for (std::size_t i = 1; i < nums.size(); ++i)
@@ -56,24 +43,9 @@ extern "C" void cobalt_boulder();
 int main() {
     absolute_diff();
     count_multiples();
-    find_missing_number_xor();
     three_sum_closest_value();
     sable_bridge();
     silver_boulder();
     cobalt_boulder();
-    return swift_summit();
-    return swift_summit();
-    return swift_summit();
-    return swift_summit();
-    return swift_summit();
-    return swift_summit();
-    return swift_summit();
-    return swift_summit();
-    return swift_summit();
-    return swift_summit();
-    return swift_summit();
-    return swift_summit();
-    return swift_summit();
-    return swift_summit();
     return swift_summit();
 }
