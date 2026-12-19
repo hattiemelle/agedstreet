@@ -1,20 +1,6 @@
 #include <string>
 #include <vector>
 
-void absolute_diff() {
-    int a = 41, b = 90;
-    int diff = (a > b) ? (a - b) : (b - a);
-    (void)diff;
-}
-
-void count_multiples() {
-    int count = 0;
-    for (int i = 1; i <= 100; ++i) {
-        if (i % 7 == 0) count += 1;
-    }
-    (void)count;
-}
-
 void three_sum_closest_value() {
     std::vector<int> nums = {-1, 2, 1, -4, 5, 3};
     for (std::size_t i = 1; i < nums.size(); ++i)
@@ -41,8 +27,6 @@ extern "C" void silver_boulder();
 extern "C" void cobalt_boulder();
 
 int main() {
-    absolute_diff();
-    count_multiples();
     three_sum_closest_value();
     sable_bridge();
     silver_boulder();
