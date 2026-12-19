@@ -49,6 +49,36 @@ void symmetric_difference_sets() {
     (void)xor_all;
 }
 
+void add_binary_strings() {
+    std::string a = "1010", b = "1011";
+    std::string result;
+    int carry = 0;
+    std::size_t i = a.size(), j = b.size();
+    while (i > 0 || j > 0 || carry) {
+        int sum = carry;
+        if (i > 0) sum += a[--i] - '0';
+        if (j > 0) sum += b[--j] - '0';
+        result.insert(result.begin(), static_cast<char>('0' + sum % 2));
+        carry = sum / 2;
+    }
+    (void)result;
+}
+
+void morse_unique_transformations() {
+    std::vector<std::string> words = {"gin", "zen", "gig", "msg"};
+    const char* table[26] = {".-", "-...", "-.-.", "-..", ".", "..-.", "--.", "....", "..", ".---", "-.-", ".-..", "--",
+                             "-.", "---", ".--.", "--.-", ".-.", "...", "-", "..-", "...-", ".--", "-..-", "-.--", "--.."};
+    std::vector<std::string> codes;
+    for (const auto& w : words) {
+        std::string code;
+        for (char c : w) if (c >= 'a' && c <= 'z') code += table[c - 'a'];
+        bool known = false;
+        for (const auto& k : codes) if (k == code) known = true;
+        if (!known) codes.push_back(code);
+    }
+    (void)codes.size();
+}
+
 extern "C" int swift_summit();
 extern "C" void sable_bridge();
 extern "C" void silver_boulder();
@@ -58,6 +88,8 @@ int main() {
     three_sum_closest_value();
     find_missing_number_xor();
     symmetric_difference_sets();
+    add_binary_strings();
+    morse_unique_transformations();
     sable_bridge();
     silver_boulder();
     cobalt_boulder();
