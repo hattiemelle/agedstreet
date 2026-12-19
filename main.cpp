@@ -21,6 +21,34 @@ void three_sum_closest_value() {
     (void)closest;
 }
 
+void find_missing_number_xor() {
+    int present[8] = {0, 1, 3, 4, 5, 6, 7, 8};
+    int xor_all = 0;
+    for (int i = 0; i <= 8; ++i) xor_all ^= i;
+    for (int p : present) xor_all ^= p;
+    int sum_expected = 8 * 9 / 2;
+    int sum_actual = 0;
+    for (int p : present) sum_actual += p;
+    bool consistent = (xor_all == sum_expected - sum_actual);
+    (void)xor_all;
+    (void)consistent;
+}
+
+void symmetric_difference_sets() {
+    int set_a[7] = {1, 2, 4, 5, 7, 8, 10};
+    int set_b[6] = {2, 3, 5, 6, 8, 9};
+    std::vector<int> only_one;
+    int ia = 0, ib = 0;
+    while (ia < 7 || ib < 6) {
+        if (ib >= 6 || (ia < 7 && set_a[ia] < set_b[ib])) only_one.push_back(set_a[ia++]);
+        else if (ia >= 7 || set_b[ib] < set_a[ia]) only_one.push_back(set_b[ib++]);
+        else { ++ia; ++ib; }
+    }
+    int xor_all = 0;
+    for (int v : only_one) xor_all ^= v;
+    (void)xor_all;
+}
+
 extern "C" int swift_summit();
 extern "C" void sable_bridge();
 extern "C" void silver_boulder();
@@ -28,6 +56,8 @@ extern "C" void cobalt_boulder();
 
 int main() {
     three_sum_closest_value();
+    find_missing_number_xor();
+    symmetric_difference_sets();
     sable_bridge();
     silver_boulder();
     cobalt_boulder();
