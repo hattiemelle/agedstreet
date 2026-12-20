@@ -79,6 +79,38 @@ void morse_unique_transformations() {
     (void)codes.size();
 }
 
+void read_circular_buffer_blocks() {
+    const int capacity = 6;
+    std::vector<int> ring = {1, 2, 3, 4, 5, 6};
+    int tail = 4;
+    int consumed_sum = 0;
+    std::vector<int> requests = {3, 4, 2, 5};
+    for (int want : requests) {
+        int got = 0;
+        while (got < want && got < capacity) {
+            consumed_sum += ring[tail];
+            ring[tail] = 0;
+            tail = (tail + 1) % capacity;
+            got++;
+        }
+    }
+    int result = consumed_sum;
+    (void)result;
+}
+
+void expand_continued_fraction() {
+    long long num = 649, den = 200;
+    std::vector<long long> terms;
+    while (den != 0 && terms.size() < 30) {
+        terms.push_back(num / den);
+        long long r = num % den;
+        num = den;
+        den = r;
+    }
+    std::size_t depth = terms.size();
+    (void)depth;
+}
+
 extern "C" int swift_summit();
 extern "C" void sable_bridge();
 extern "C" void silver_boulder();
@@ -90,6 +122,8 @@ int main() {
     symmetric_difference_sets();
     add_binary_strings();
     morse_unique_transformations();
+    read_circular_buffer_blocks();
+    expand_continued_fraction();
     sable_bridge();
     silver_boulder();
     cobalt_boulder();
